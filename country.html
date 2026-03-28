@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Country</title>
+    <link
+        href="https://fonts.googleapis.com/css?family=Nunito+Sans:200,300,regular,500,600,700,800,900,200italic,300italic,italic,500italic,600italic,700italic,800italic,900italic"
+        rel="stylesheet" />
+    <script src="country.js" defer></script>
+    <style>
+        html {
+            --container-bg: rgb(243, 242, 242);
+            --bg-color: white;
+            --text-color: black;
+            --black-shadow: 0 2px 4px rgba(0, 0, 0, 0.08),
+                0 8px 16px rgba(0, 0, 0, 0.08);
+            --hover-shadow: 0 6px 12px rgba(0, 0, 0, 0.12),
+                0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            font-family: Nunito sans;
+            color: var(--text-color);
+            /* border: 2px solid black; */
+        }
+
+        body.dark {
+            --container-bg: hsl(207, 26%, 17%);
+            --bg-color: hsl(209, 23%, 22%);
+            --text-color: white;
+            --black-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
+            --hover-shadow: 0 0 25px rgba(255, 255, 255, 0.08),
+                5px 5px 20px rgba(0, 0, 0, 0.9);
+        }
+
+        .container {
+            background-color: var(--container-bg);
+            /* width: 100vw; */
+            min-height: 100vh;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 50px;
+            /* font-family: ; */
+            background-color: var(--bg-color);
+            box-shadow: var(--black-shadow);
+            /* border: 2px solid black; */
+        }
+
+        nav>h2 {
+            /* border: 2px solid black; */
+        }
+
+        .mode {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            /* border: 2px solid black; */
+            margin-top: -18px;
+            gap: 8px;
+            cursor: pointer;
+        }
+
+        .mode>svg {
+            width: 15px;
+        }
+
+        a {
+            width: fit-content;
+            padding: 10px 25px 10px 20px;
+            font-size: 16px;
+            font-weight: bold;
+            border: none;
+            border-radius: 3px;
+            box-shadow: var(--black-shadow);
+            transition: all 0.2s ease-in-out;
+            text-decoration: none;
+            background-color: var(--bg-color);
+        }
+
+        a:hover {
+            transform: scale(1.03);
+            box-shadow: var(--hover-shadow)
+        }
+
+        .imgBox {
+            width: 500px;
+            height: 100%;
+            /* height: 350px; */
+            /* border: 2px solid black; */
+        }
+
+        .imgBox>img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            /* border-radius: 8px; */
+        }
+
+        .sub-container {
+            margin-top: 100px;
+            padding: 0px 80px;
+            /* align-self: center; */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            /* align-items: center; */
+            gap: 40px;
+
+            /* border: 2px solid black; */
+
+
+        }
+
+        .countryBox {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 350px;
+        }
+
+        .textBox {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            /* align-items: center; */
+            gap: 20px;
+            width: 45%;
+            /* border: 2px solid red; */
+        }
+
+        .text-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 100px;
+        }
+
+        .text {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .main-text {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .border-countries {
+            display: flex;
+            flex-wrap: wrap;
+            /* justify-content: center; */
+            align-items: center;
+            gap: 15px;
+        }
+
+        .allLang,
+        .native,
+        .currency {
+            display: flex;
+            flex-wrap: wrap;
+            /* justify-content: center; */
+            align-items: center;
+            gap: 10px;
+            row-gap: 4px;
+        }
+
+        .hide {
+            display: none;
+        }
+
+        @media screen and (width<1145px) {
+            .countryBox {
+                flex-direction: column;
+                gap: 50px;
+                justify-content: center;
+                align-items: center;
+                height: fit-content;
+                max-width: 400px;
+
+                /* border: 2px solid red; */
+                padding-bottom: 30px;
+            }
+
+            .imgBox {
+                width: 100%;
+                max-height: 350px;
+            }
+
+            .imgBox>img {
+                width: 100%;
+                height: 100%;
+            }
+
+            .sub-container {
+                align-items: center;
+                margin-top: 70px;
+                padding: 0px 40px;
+            }
+
+            .backBtn {
+                align-self: flex-start;
+            }
+
+            .textBox {
+                width: 100%;
+            }
+        }
+
+        @media screen and (width<700px) {
+            nav {
+                font-size: 14px;
+                padding: 10px 20px;
+            }
+        }
+
+        @media screen and (width <=460px) {
+
+            *,
+            button {
+                font-size: 14px;
+            }
+
+            h1 {
+                font-size: 26px;
+            }
+
+            .sub-container {
+                margin-top: 30px;
+                padding: 0px 20px;
+            }
+
+            .textBox {
+                align-items: start;
+                /* border: 2px solid black; */
+                align-self: flex-start;
+                gap: 50px
+            }
+
+            .text-content {
+                /* border: 2px solid black; */
+                flex-direction: column;
+                justify-content: center;
+                align-items: start;
+                gap: 40px;
+            }
+
+            .border-countries {
+                flex-direction: column;
+
+            }
+
+            .main-text {
+                /* border: 2px solid red; */
+            }
+
+            nav {
+                font-size: 10px;
+                padding: 10px 17px;
+            }
+        }
+    </style>
+</head>
+
+<body class="dark">
+    <div class="container">
+        <nav>
+            <h2>Where in the world?</h2>
+            <div>
+                <img src="" alt="">
+
+                <div class="mode">
+                    <svg class="sunIcon" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="12" cy="12" r="5" fill="black" />
+                        <line x1="12" y1="1" x2="12" y2="4" stroke="black" stroke-width="2" stroke-linecap="round" />
+                        <line x1="12" y1="20" x2="12" y2="23" stroke="black" stroke-width="2" stroke-linecap="round" />
+                        <line x1="4.22" y1="4.22" x2="6.34" y2="6.34" stroke="black" stroke-width="2"
+                            stroke-linecap="round" />
+                        <line x1="17.66" y1="17.66" x2="19.78" y2="19.78" stroke="black" stroke-width="2"
+                            stroke-linecap="round" />
+                        <line x1="1" y1="12" x2="4" y2="12" stroke="black" stroke-width="2" stroke-linecap="round" />
+                        <line x1="20" y1="12" x2="23" y2="12" stroke="black" stroke-width="2" stroke-linecap="round" />
+                        <line x1="4.22" y1="19.78" x2="6.34" y2="17.66" stroke="black" stroke-width="2"
+                            stroke-linecap="round" />
+                        <line x1="17.66" y1="6.34" x2="19.78" y2="4.22" stroke="black" stroke-width="2"
+                            stroke-linecap="round" />
+                    </svg>
+
+                    <svg class="moonIcon hide" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M21 12.79C20.24 13.1 19.42 13.26 18.58 13.26C14.95 13.26 12 10.31 12 6.68C12 5.84 12.16 5.02 12.47 4.26C9.43 5.09 7 7.97 7 11.36C7 15.41 10.29 18.7 14.34 18.7C17.73 18.7 20.61 16.27 21.44 13.23C21.29 13.42 21.15 13.61 21 12.79Z"
+                            fill="black" />
+                    </svg>
+                    <span class="modeText">Light Mode</span>
+                </div>
+            </div>
+        </nav>
+
+        <div class="sub-container">
+            <a href="/" class="backBtn">&larr; Back</a>
+
+            <!-- <div class="countryBox">
+                <div class="imgBox"><img src="https://flagcdn.com/in.svg" alt="kdfbvj"></div>
+
+                <div class="textBox">
+                    <div class="text-content">
+                        <div class="main-text">
+                            <h1>Bharat</h1>
+
+                            <div class="text">
+                                <div>
+                                    <b>Native Name: </b>
+                                    <span>1500,000,000</span>
+                                </div>
+
+                                <div>
+                                    <b>Population: </b>
+                                    <span>Asia</span>
+                                </div>
+
+                                <div>
+                                    <b>Region: </b>
+                                    <span>Delhi</span>
+                                </div>
+
+                                <div>
+                                    <b>Sub Region: </b>
+                                    <span>Delhi</span>
+                                </div>
+
+                                <div>
+                                    <b>Capital: </b>
+                                    <span>Delhi</span>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <div class="text">
+                            <div>
+                                <b>Top Level Domain: </b>
+                                <span>1500,000,000</span>
+                            </div>
+
+                            <div>
+                                <b>Currencies: </b>
+                                <span>₹</span>
+                            </div>
+
+                            <div class="allLang">
+                                <b>Languages: </b>
+                                <span>Hindi</span>
+                                <span>Hindi</span>
+                                <span>Hindi</span>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="border-countries">
+                        <b>Border Countries: </b>
+                        <a class="country-btn">Nepal</a>
+                        <a class="country-btn">Nepal</a>
+                        <a class="country-btn">Nepal</a>
+                    </div>
+                </div>
+            </div> -->
+
+
+
+        </div>
+    </div>
+</body>
+
+</html>
